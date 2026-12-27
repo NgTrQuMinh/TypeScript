@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    // --- Cấu trúc thư mục ---
+    "rootDir": "./src",
+    "outDir": "./dist",
+    // --- Môi trường Node.js & ESM ---
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "es2023",
+    "lib": [
+      "es2023"
+    ],
+    "types": [
+      "node"
+    ],
+    // --- Kiểm tra kiểu dữ liệu siêu chặt (Strictness) ---
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true, // Báo lỗi nếu khai báo biến mà không dùng
+    "noUnusedParameters": true, // Báo lỗi nếu khai báo tham số hàm mà không dùng
+    // --- Tương thích Module & Công cụ chạy nhanh (tsx) ---
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "resolveJsonModule": true,
+    // --- Debug & Tối ưu hiệu năng ---
+    "sourceMap": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

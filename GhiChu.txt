@@ -1,0 +1,27 @@
+
+1. Nhóm lệnh khởi tạo dự án mới
+
+Mỗi khi tạo một thư mục mới để học hoặc làm bài tập TypeScript, bạn chạy 3 lệnh này theo thứ tự:
+• npm init -y: Tạo nhanh file package.json mặc định cho dự án.
+• npm install -D typescript @types/node tsx: Cài đặt bộ 3 công cụ bắt buộc (trình biên dịch TypeScript, định nghĩa kiểu cho Node.js và công cụ chạy trực tiếp file .ts).
+• npx tsc --init: Tự động sinh ra một file tsconfig.json mẫu (sau đó bạn có thể thay thế bằng file cấu hình chuẩn mà bạn đã lưu).
+
+2. Nhóm lệnh chạy code lúc đang học (quan trọng nhất)
+
+Thay vì phải dịch sang file .js rồi mới chạy được, bạn dùng tsx để chạy thẳng file .ts:
+• npx tsx src/main.ts: Chạy file src/main.ts 1 lần và in kết quả ra Terminal.
+• npx tsx watch src/main.ts: Chạy file ở chế độ theo dõi (watch) — mỗi khi bạn sửa code và bấm lưu (Ctrl + S), Terminal sẽ tự động chạy lại code mới ngay lập tức mà không cần gõ lại lệnh. (Để thoát chế độ này, bấm Ctrl + C trong Terminal).
+
+3. Nhóm lệnh kiểm tra lỗi & Biên dịch (tsc)
+
+Khi học các phần nâng cao (như interface, generic, type), bạn sẽ cần trình biên dịch tsc (TypeScript Compiler) để kiểm tra độ chặt chẽ của kiểu dữ liệu:
+• npx tsc --noEmit: Quét và báo cáo toàn bộ lỗi kiểu dữ liệu trong dự án mà không tạo ra file .js. Lệnh này cực kỳ hữu ích để kiểm tra xem code đã chuẩn kiểu chưa trước khi nộp bài hoặc đẩy lên Git.
+• npx tsc: Dịch toàn bộ code TypeScript trong thư mục src/ thành các file JavaScript thuần túy đặt vào thư mục dist/ (dựa theo cấu hình rootDir và outDir trong tsconfig.json).
+• npx tsc --watch (hoặc npx tsc -w): Tự động dịch lại sang file .js mỗi khi bạn lưu file .ts.
+
+4. Phím tắt & Lệnh cần nhớ ngay trong VS Code
+
+Ngoài Terminal, 3 thao tác này trong VS Code sẽ giúp bạn học nhanh hơn rất nhiều:
+• Di chuột vào tên biến/hàm (Hover): VS Code sẽ hiện ra kiểu dữ liệu mà TypeScript đang tự động suy luận (Type Inference) cho biến đó.
+• Ctrl + Space (Gợi ý code): Hiện danh sách các thuộc tính hoặc phương thức hợp lệ của một đối tượng (giúp tránh gõ sai tên thuộc tính).
+• Ctrl + Shift + P → TypeScript: Restart TS Server: Làm mới bộ nhớ kiểm tra của TypeScript nếu thỉnh thoảng VS Code bị "đơ" hoặc báo lỗi đỏ sai sau khi bạn vừa cài thêm thư viện mới.
