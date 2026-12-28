@@ -1,128 +1,92 @@
-// =========================================================================
-// INLINE OBJECT
-// =========================================================================
-const user: {
-    userName: string | number; // Kiểu hợp (nhận chuỗi hoặc số)
-    age: number;
-    address: string;
-    isHandsome: boolean;
-} = { userName: 'NgTrQuMinh', age: 19, address: 'HaTay', isHandsome: true };
+/**1. Tạo hai đối tượng học viên (student1, student2)
+Mỗi học viên cần có các thông tin sau:
+• id: số nguyên (number)
+• name: chuỗi (string)
+• email: chuỗi (string)
+• isPremium: true nếu học viên đăng ký gói cao cấp, false nếu thường
+• contact: có thể là email (string) hoặc số điện thoại (number) → dùng union type
+2. Tạo một đối tượng khóa học (course) có thông tin:
+• courseId: số nguyên (number)
+• title: tên khóa học (string)
+• price: giá gốc (number)
+• students: danh sách học viên đã đăng ký → mảng object chứa học viên
+3. Viết hàm registerStudentToCourse(student, course)
+Chức năng: Thêm học viên vào danh sách của khóa học.
+4. Viết hàm printCourseInfo(course)
+Chức năng:
+• In ra tên khóa học và số học viên đã đăng ký.
+• Nếu chưa có học viên → in "Chưa có học viên nào."
+• Nếu có học viên → liệt kê tên từng học viên.
+//hàm main
+Thực hiện yêu cầu 1 và yêu cầu 2. Sau đấy thực thi 2 function registerStudentToCourse và printCourseInfo để in ra thông tin.
+*/
 
-// Phải lặp lại định nghĩa kiểu ở tham số hàm
-const printUser = (u: {
-    userName: string | number;
-    age: number;
-    address: string;
-    isHandsome: boolean;
-}) => {
-    console.log(`UserName: ${u.userName} - Age: ${u.age} - Address: ${u.address} - isHandsome: ${u.isHandsome}`);
-};
-printUser(user);
-
-
-// =========================================================================
-// TYPE ALIAS (Dùng 'type' để tái sử dụng & mở rộng bằng dấu '&')
-// =========================================================================
-type Product = {
-    readonly id: number;        // Chỉ đọc, cấm sửa đổi
+interface Student {
+    readonly id: number;
     name: string;
-    note?: string;              // Tùy chọn (có thể bỏ qua)
-    tags: string[];             // Mảng chuỗi
-    seller: { name: string };   // Object lồng nhau
-    getLabel(): string;         // Phương thức
-};
+    email: string;
+    isPremium: boolean;
+    contact: string | number;
+}
 
-const keyboard: Product = {
-    id: 101,
-    name: "Bàn phím cơ",
-    tags: ["điện tử", "văn phòng"],
-    seller: { name: "TechStore VN" },
-    getLabel() {
-        return `${this.name} - Bán bởi ${this.seller.name}`;
-    }
-};
+interface Course {
+    courseId: number;
+    title: string;
+    price: number;
+    students: Student[];
+}
 
-// Mở rộng kiểu Product bằng toán tử giao '&'
-type WarrantyProduct = Product & {
-    warrantyMonths: number;
-};
+function registerStudentToCourse(student: Student, course: Course): void {
+    course.students.push(student);
+}
 
-const laptop: WarrantyProduct = {
-    id: 102,
-    name: "HP victus 15",
-    tags: ["máy tính", "văn phòng"],
-    warrantyMonths: 6,
-    seller: { name: "TechStore VN" },
-    getLabel() {
-        return `${this.name} - Bán bởi ${this.seller.name}`;
-    }
-};
-
-// Hàm nhận cả 2 kiểu bằng dấu '|' và phân loại bằng toán tử 'in'
-function printfProduct(product: Product | WarrantyProduct) {
-    if ("warrantyMonths" in product) {
-        console.log(`ID: ${product.id} - ${product.getLabel()} (BH: ${product.warrantyMonths} tháng)`);
+function printCourseInfo(course: Course): void {
+    console.log(`Title: ${course.title} - Count Student: ${course.students.length}`);
+    if (course.students.length === 0) {
+        console.log("Chưa có học viên nào.");
     } else {
-        console.log(`ID: ${product.id} - ${product.getLabel()}`);
+        course.students.forEach(item => {
+            console.log(item.name);
+        });
     }
 }
 
-printfProduct(keyboard);
-printfProduct(laptop);
-
-
-// =========================================================================
-// PHẦN 3: INTERFACE (Không dùng dấu '=', kế thừa trực tiếp bằng 'extends')
-// =========================================================================
-interface Person {
-    readonly id: string;
-    fullName: string;
-    email?: string;
-}
-
-// Kế thừa từ Person sang Student
-interface Student extends Person {
-    enrolledCourses: string[];
-    getProfile(): string;
-}
-
-const studentA: Student = {
-    id: "SV001",
-    fullName: "Trần Minh Khoa",
-    enrolledCourses: ["TypeScript Cơ Bản", "Node.js Backend"],
-    getProfile() {
-        return `${this.fullName} (${this.id}) - Đã đăng ký ${this.enrolledCourses.length} khóa`;
-    }
+const student01: Student = {
+    id: 1,
+    name: 'Ng Tr Quang Minh',
+    email: 'ntqminh@gmail.com',
+    isPremium: true,
+    contact: '0904020086'
 };
 
-// Kế thừa từ Person sang Instructor
-interface Instructor extends Person {
-    specialty: string;
-    experienceYears: number;
-    getProfile(): string;
-}
-
-const teacherB: Instructor = {
-    id: "GV099",
-    fullName: "Lê Hoàng Nam",
-    email: "nam.le@academy.vn",
-    specialty: "Fullstack Web",
-    experienceYears: 5,
-    getProfile() {
-        return `GV. ${this.fullName} - Chuyên môn: ${this.specialty} (${this.experienceYears} năm KN)`;
-    }
+const student02: Student = {
+    id: 2,
+    name: 'Ng Minh Nhật',
+    email: 'nmnhat@gmail.com',
+    isPremium: true,
+    contact: 123456789
 };
 
-// Hàm xử lý chung cho các object cùng kế thừa từ Person
-function showMemberInfo(member: Student | Instructor) {
-    console.log(member.getProfile());
+const student03: Student = {
+    id: 3,
+    name: 'Ng Văn Quân',
+    email: 'nvquan@gmail.com',
+    isPremium: true,
+    contact: '0522152112'
+};
 
-    if ("experienceYears" in member) {
-        console.log(`-> Trạng thái: Giảng viên chính thức`);
-    } else {
-        console.log(`-> Danh sách môn: ${member.enrolledCourses.join(", ")}`);
-    }
-}
 
-showMemberInfo(studentA);
-showMemberInfo(teacherB);
+const course01: Course = {
+    courseId: 1,
+    title: 'Lập trình TypeScript',
+    price: 120000,
+    students: []
+};
+
+
+registerStudentToCourse(student01, course01);
+registerStudentToCourse(student02, course01);
+registerStudentToCourse(student03, course01);
+
+console.log(course01)
+printCourseInfo(course01);
