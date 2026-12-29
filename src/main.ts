@@ -1,55 +1,29 @@
-// 1. LITERAL TYPES 
-type TRole = "USER" | "ADMIN" | "SUPERADMIN";
+// 1. Tuple -> số lượng phần tử cố định
+let user: [string, number] = ["Alice", 30];
+// wrong1 = ["Alice", 30, true]; // ❌ Error: too many elements
 
-const admin: TRole = "ADMIN";
+
+// 2. Labeled Tuple
+type BirthDay = [day: number, month: number, year: number];
+const myBirthDay: BirthDay = [21, 9, 2007]; // ✅ Hợp lệ
+// const wrong2: BirthDay = [15, "Tám", 2000]; // ❌ Lỗi: Tháng phải là số (number), không được nhập chữ
 
 
-// 2. ENUM LITERAL TYPES 
+// 3. ?
+type HttpResponse = [status: number, message: string, data?: unknown];
 
-enum ERole {
-    USER = 'USER',
-    ADMIN = 'ADMIN',
+const ok: HttpResponse = [200, "OK"];
+const withData: HttpResponse = [200, "OK", { id: 1 }];
+
+
+// 4. Readonly
+const point: readonly [number01: number, number02: number] = [10, 20];
+// point[0] = 5;   // ❌ Error: cannot assign to '0'
+// point.push(30); // ❌ Error: Property 'push' does not exist
+
+
+// 5. Destructuring
+function getUser(): [string, number] {
+    return ["Bob", 28];
 }
-
-type ADMIN = {
-    id: number;
-    name: ERole.ADMIN; // 👈 Ép buộc thuộc tính này CHỈ nhận duy nhất ERole.ADMIN
-};
-
-const myAdmin: ADMIN = {
-    id: 1,
-    name: ERole.ADMIN  // ✅ Hợp lệ
-};
-
-// 3. ỨNG DỤNG THỰC TẾ
-// Kết hợp Enum Literal Types để chia cấu trúc dữ liệu khác nhau theo từng Role.
-type UserAccount = {
-    id: number;
-    role: ERole.USER;
-    purchasedItems: string[]; // Thuộc tính riêng của USER
-};
-
-type AdminAccount = {
-    id: number;
-    role: ERole.ADMIN;
-    permissions: string[];    // Thuộc tính riêng của ADMIN
-};
-
-type Account = UserAccount | AdminAccount;
-
-function handleAccount(acc: Account) {
-    if (acc.role === ERole.ADMIN) {
-        console.log("Role:", acc.role);
-        console.log("Quyền hạn:", acc.permissions);
-    } else {
-        console.log("Role:", acc.role);
-        console.log("Đơn hàng:", acc.purchasedItems);
-    }
-}
-
-const AdminAccount01: AdminAccount = {
-    id: 1,
-    role: ERole.ADMIN,
-    permissions: ['Hello, World!', 'Xin Chào Thế Giới!']
-};
-handleAccount(AdminAccount01);
+const [name, age] = getUser(); // name: string, age: number
