@@ -8,7 +8,10 @@
     "moduleResolution": "nodenext",
     "target": "es2023",
     "lib": [
-      "es2023"
+      "es2023",
+      "dom",
+      "dom.asynciterable",
+      "dom.iterable"
     ],
     "types": [
       "node"
@@ -22,7 +25,6 @@
     "noUnusedLocals": true, // Báo lỗi nếu khai báo biến mà không dùng
     "noUnusedParameters": true, // Báo lỗi nếu khai báo tham số hàm mà không dùng
     // --- Tương thích Module & Công cụ chạy nhanh (tsx) ---
-    "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
